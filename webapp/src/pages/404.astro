@@ -3,19 +3,13 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="404" noindex={true}>
-  <main id="main-content" tabindex="-1" class="min-h-[70vh] flex items-center justify-center px-6 py-20">
-    <section class="max-w-md text-center">
-      <p class="font-display text-9xl text-ember leading-none">404</p>
-      <h1 class="mt-6 font-display text-3xl text-vellum">Page not found</h1>
-      <p class="mt-4 text-vellum-dim">
-        Check the address or return to the homepage.
-      </p>
-      <a
-        href="/"
-        class="mt-10 inline-flex items-center gap-2 px-6 py-3 rounded-md bg-ember text-ink font-semibold hover:bg-ember-bright transition-colors"
-      >
-        ← Return home
-      </a>
-    </section>
+  <main id="main-content" tabindex="-1" class="page-width not-found">
+    <h1>Page not found</h1>
+    <a class="button-primary" href="/">Go to home page</a>
   </main>
 </Layout>
+
+<style>
+  .not-found { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; min-height: 60vh; justify-content: center; }
+  h1 { margin: 0; font: 400 clamp(2.5rem, 6vw, 4rem)/1.1 var(--font-display); }
+</style>

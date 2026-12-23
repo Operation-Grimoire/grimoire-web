@@ -1,5 +1,4 @@
 'use client';
-import { BookOpen, Code2 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { DocsLink as Link } from './docs-link';
 
@@ -16,8 +15,7 @@ export function SidebarTabs() {
         data-active={!isDev ? 'true' : 'false'}
         aria-current={!isDev ? 'page' : undefined}
       >
-        <BookOpen size={15} aria-hidden="true" />
-        <span>For readers</span>
+        For readers
       </Link>
       <Link
         href="/docs/extensions/"
@@ -25,8 +23,7 @@ export function SidebarTabs() {
         data-active={isDev ? 'true' : 'false'}
         aria-current={isDev ? 'page' : undefined}
       >
-        <Code2 size={15} aria-hidden="true" />
-        <span>Developers</span>
+        Developers
       </Link>
     </nav>
   );

@@ -6,7 +6,7 @@ description: How Grimoire compares with other Android novel readers, feature by 
 LNReader is the first app listed. Both apps are open source.
 
 <Callout type="info" title="Legend">
-<Mark v="yes" /> supported · <Mark v="partial" /> partial or limited · <Mark v="no" /> not available
+<span className="flex flex-wrap gap-x-6 gap-y-1"><span><Mark v="yes" /> Supported</span><span><Mark v="partial" /> Partial or limited</span><span><Mark v="no" /> Not available</span></span>
 </Callout>
 
 <Callout type="warn" title="Accuracy">
@@ -19,50 +19,50 @@ If something is wrong or out of date,
 | Feature | Grimoire | LNReader |
 | --- | :---: | :---: |
 | **Sources & extensions** | | |
-| <Feature title="Pluggable sources" sub="Add content sources without updating the app" /> | <Mark v="yes" /> | <Mark v="yes" /> |
-| <Feature title="Source format" sub="How sources are packaged and installed" href="/docs/extensions/" /> | Installed APKs | JS plugins from repo |
+| <Feature title="Pluggable sources" /> | <Mark v="yes" /> | <Mark v="yes" /> |
+| <Feature title="Source format" href="/docs/extensions/" /> | Installed APKs | JS plugins from repo |
 | Add custom repositories | <Mark v="yes" /> | <Mark v="yes" /> |
 | Official repository bundled | <Mark v="yes" /> | <Note text="LNReader's source shows no repository added by default, and its empty state asks you to add one. This search was not conclusive.">Not confirmed</Note> |
-| <Feature title="Private repositories" sub="Add private GitHub repositories after signing in" /> | <Mark v="yes" /> | <Mark v="no" /> |
-| <Feature title="Global search" sub="Search every installed source at once" /> | <Mark v="yes" /> | <Mark v="yes" /> |
-| <Feature title="Whole-book EPUB sources" sub="Sources can deliver entire books as EPUB files" /> | <Mark v="yes" /> | <Mark v="no" /> |
-| <Feature title="Source sign-in" sub="Sign in to sources that support accounts" /> | <Mark v="yes" /> | <Note text="LNReader has no dedicated source-login screen. You sign in to a source through the in-app WebView, and the resulting cookies carry into the plugin's requests."><Mark v="partial" /></Note> |
-| <Feature title="Locked chapters" sub="Flags locked chapters and reads those your account has unlocked" /> | <Mark v="yes" /> | <Mark v="no" /> |
-| <Feature title="In-app WebView" sub="Built-in browser for sign-ins and site checks" /> | <Mark v="yes" /> | <Mark v="yes" /> |
+| <Feature title="Private repositories" /> | <Mark v="yes" /> | <Mark v="no" /> |
+| <Feature title="Global search" /> | <Mark v="yes" /> | <Mark v="yes" /> |
+| <Feature title="Whole-book EPUB sources" /> | <Mark v="yes" /> | <Mark v="no" /> |
+| <Feature title="Source sign-in" /> | <Mark v="yes" /> | <Note text="LNReader has no dedicated source-login screen. You sign in to a source through the in-app WebView, and the resulting cookies carry into the plugin's requests."><Mark v="partial" /></Note> |
+| <Feature title="Locked chapters" /> | <Mark v="yes" /> | <Mark v="no" /> |
+| <Feature title="In-app WebView" /> | <Mark v="yes" /> | <Mark v="yes" /> |
 | **Library & organization** | | |
 | Categories | <Mark v="yes" /> | <Mark v="yes" /> |
-| <Feature title="Hidden categories" sub="PIN-lock categories out of normal view" /> | <Mark v="yes" /> | <Mark v="no" /> |
-| <Feature title="Background refresh" sub="Check the library for new chapters on a schedule" /> | <Mark v="yes" /> | <Mark v="yes" /> |
+| <Feature title="Hidden categories" /> | <Mark v="yes" /> | <Mark v="no" /> |
+| <Feature title="Background refresh" /> | <Mark v="yes" /> | <Mark v="yes" /> |
 | Sort, filter and search | <Mark v="yes" /> | <Mark v="yes" /> |
-| <Feature title="EPUB import" sub="Import EPUB files into your library" /> | <Mark v="yes" /> | <Mark v="yes" /> |
+| <Feature title="EPUB import" /> | <Mark v="yes" /> | <Mark v="yes" /> |
 | Reading history | <Mark v="yes" /> | <Mark v="yes" /> |
 | Reading statistics | <Mark v="yes" /> | <Mark v="yes" /> |
 | **Reader** | | |
-| <Feature title="Typography" sub="Font, size, spacing and line height" /> | <Mark v="yes" /> | <Mark v="yes" /> |
+| <Feature title="Typography" /> | <Mark v="yes" /> | <Mark v="yes" /> |
 | Themes and orientation | <Mark v="yes" /> | <Mark v="yes" /> |
-| <Feature title="Text-to-speech" sub="On-device voices" /> | <Mark v="yes" /> | <Mark v="yes" /> |
-| <Feature title="ElevenLabs voices" sub="Optional, with your own API key and account" /> | <Mark v="yes" /> | <Mark v="no" /> |
-| <Feature title="Image privacy mode" sub="Mask inline images" /> | <Mark v="yes" /> | <Mark v="no" /> |
-| <Feature title="Incognito reading" sub="Read without saving to history" /> | <Mark v="yes" /> | <Mark v="yes" /> |
+| <Feature title="Text-to-speech" /> | <Mark v="yes" /> | <Mark v="yes" /> |
+| <Feature title="ElevenLabs voices" /> | <Mark v="yes" /> | <Mark v="no" /> |
+| <Feature title="Image privacy mode" /> | <Mark v="yes" /> | <Mark v="no" /> |
+| <Feature title="Incognito reading" /> | <Mark v="yes" /> | <Mark v="yes" /> |
 | **Offline & downloads** | | |
-| <Feature title="Chapter downloads" sub="Save chapters and images for offline reading" /> | <Mark v="yes" /> | <Mark v="yes" /> |
+| <Feature title="Chapter downloads" /> | <Mark v="yes" /> | <Mark v="yes" /> |
 | **Tracking & metadata** | | |
 | AniList | <Mark v="no" /> | <Mark v="yes" /> |
 | MyAnimeList | <Mark v="no" /> | <Mark v="yes" /> |
 | Kitsu | <Mark v="no" /> | <Mark v="yes" /> |
 | MangaUpdates | <Mark v="no" /> | <Mark v="yes" /> |
-| <Feature title="NovelUpdates" sub="Rankings, releases, metadata and source matching. Not affiliated." /> | <Mark v="yes" /> | <Mark v="no" /> |
+| <Feature title="NovelUpdates" /> | <Mark v="yes" /> | <Mark v="no" /> |
 | **Backup & data** | | |
 | Local backup and restore | <Mark v="yes" /> | <Mark v="yes" /> |
-| <Feature title="Cloud backup" sub="Google Drive or self-hosted" /> | <Mark v="no" /> | <Mark v="yes" /> |
-| <Feature title="Scheduled backups" sub="Automatic backups on a schedule" /> | <Mark v="yes" /> | <Mark v="yes" /> |
-| <Feature title="Source migration" sub="Move a novel to another source, keeping matched progress" /> | <Mark v="yes" /> | <Mark v="yes" /> |
+| <Feature title="Cloud backup" /> | <Mark v="no" /> | <Mark v="yes" /> |
+| <Feature title="Scheduled backups" /> | <Mark v="yes" /> | <Mark v="yes" /> |
+| <Feature title="Source migration" /> | <Mark v="yes" /> | <Mark v="yes" /> |
 | **Platform & project** | | |
 | Platform | Android | Android |
-| Built with | Kotlin · Compose | React Native |
+| Built with | Kotlin and Compose | React Native |
 | Open source | <Mark v="yes" /> | <Mark v="yes" /> (MIT) |
-| <Feature title="UI translations" sub="Interface available in other languages" /> | <Mark v="yes" /> | <Mark v="yes" /> |
-| <Feature title="In-app updates" sub="Install new releases from GitHub" /> | <Mark v="yes" /> | <Mark v="yes" /> |
+| <Feature title="UI translations" /> | <Mark v="yes" /> | <Mark v="yes" /> |
+| <Feature title="In-app updates" /> | <Mark v="yes" /> | <Mark v="yes" /> |
 
 <Callout type="info" title="Where they differ">
 **LNReader** has AniList, MyAnimeList, Kitsu and MangaUpdates tracking, plus cloud
