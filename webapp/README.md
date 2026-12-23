@@ -53,4 +53,3 @@ After building both applications, run `bash scripts/assemble-site.sh` from the r
 
 ## Homepage SVG ghost
 
-Run `npm run dev` and open `/` for the refined SVG ghost with the original app screenshots. The homepage selects `ghostStyle="refined"` in `src/components/Hero.astro`. Its body outline in `src/data/ghost-artwork.ts` is traced from `src/assets/brand/launcher-foreground.png`, with eye proportions copied from that artwork. Idle motion adds a visible hover, a small tilt, waving wisps and a swaying tail without compressing the body. Reduced motion keeps the ghost still.

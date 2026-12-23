@@ -1,6 +1,6 @@
 'use client';
 import { useDocsLayout } from 'fumadocs-ui/layouts/docs';
-import { ExternalLink, Menu } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { DocsLink as Link } from './docs-link';
@@ -8,8 +8,8 @@ import { DocsLink as Link } from './docs-link';
 function GitHubIcon() {
   return (
     <svg
-      width={16}
-      height={16}
+      width={20}
+      height={20}
       viewBox="0 0 24 24"
       fill="currentColor"
       aria-hidden="true"
@@ -42,10 +42,8 @@ export function DocsHeader() {
         >
           Docs
         </Link>
-        <a href="https://github.com/Operation-Grimoire/grimoire">
+        <a href="https://github.com/Operation-Grimoire/grimoire" aria-label="Grimoire on GitHub">
           <GitHubIcon />
-          <span>GitHub</span>
-          <ExternalLink size={14} aria-hidden="true" />
         </a>
       </nav>
 

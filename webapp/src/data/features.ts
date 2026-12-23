@@ -1561,4 +1561,3 @@ export const featureGroups = [
   }
 ] as const;
 
-export const featureCount = featureGroups.reduce((total, group) => total + group.features.length, 0);
