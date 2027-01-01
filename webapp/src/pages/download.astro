@@ -28,7 +28,7 @@ import { site } from '../site.config';
       <section class="platform-row" data-platform="mac" aria-labelledby="platform-mac">
         <div class="platform-info">
           <h2 id="platform-mac">Mac</h2>
-          <p>Apple silicon only (M1 or newer). Builds are unsigned: move Grimoire to Applications, then run <code>xattr -dr com.apple.quarantine /Applications/Grimoire.app</code> in Terminal.</p>
+          <p>Apple silicon only (M1 or newer). The app is not yet signed with Apple, so macOS blocks it at first: move Grimoire to Applications, then run <code>xattr -dr com.apple.quarantine /Applications/Grimoire.app</code> in Terminal.</p>
         </div>
         <div class="platform-actions">
           <a class="button-secondary" data-primary-action data-desktop-asset="dmg" href={site.desktop.releasesUrl}>Download for Mac</a>
@@ -38,7 +38,7 @@ import { site } from '../site.config';
       <section class="platform-row" data-platform="windows" aria-labelledby="platform-windows">
         <div class="platform-info">
           <h2 id="platform-windows">Windows</h2>
-          <p>Windows 10 or 11 (64-bit). Builds are unsigned: if Windows shows a warning on first launch, choose More info, then Run anyway.</p>
+          <p>Windows 10 or 11 (64-bit). Windows may warn on first launch: choose More info, then Run anyway.</p>
         </div>
         <div class="platform-actions">
           <a class="button-secondary" data-primary-action data-desktop-asset="exe" href={site.desktop.releasesUrl}>Download for Windows</a>
@@ -181,7 +181,7 @@ import { site } from '../site.config';
   .platform-info p { margin: 0; color: var(--color-vellum-dim); font-size: 15px; line-height: 1.6; }
   .platform-info code { font-family: var(--font-mono); font-size: 13.5px; color: var(--color-vellum); overflow-wrap: anywhere; }
   .platform-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
-  .platform-actions a { min-width: 210px; }
+  .platform-actions a { width: 224px; }
   .cloud-section { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 8px; }
   .cloud-section h2 { margin: 0; font: 400 28px/1.25 var(--font-display); }
   .cloud-section p { margin: 0; color: var(--color-vellum-dim); font-size: 16px; line-height: 1.6; }
@@ -193,6 +193,6 @@ import { site } from '../site.config';
     .download-intro p { font-size: 16px; }
     .platform-row { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 20px; }
     .platform-actions { justify-content: flex-start; flex-direction: column; }
-    .platform-actions a { width: 100%; min-width: 0; }
+    .platform-actions a { width: 100%; }
   }
 </style>
