@@ -8,8 +8,12 @@ import reader from '../assets/screenshots/reader.webp';
 <section class="hero page-width" aria-labelledby="hero-title">
   <div class="hero-copy">
     <h1 id="hero-title">Grimoire</h1>
-    <p>An open-source Android reader for light novels, web novels, and EPUBs.</p>
-    <a class="button-primary" href={site.android.latestApkUrl}><Icon name="android" size={22} />Download for Android</a>
+    <p>An open-source reader for light novels, web novels, and your own EPUB and TXT files on Android, Mac, Windows, and Linux.</p>
+    <div class="hero-actions">
+      <a class="button-primary" href={site.android.latestApkUrl}><Icon name="android" size={22} />Download for Android</a>
+      <a class="button-secondary" href="/download/"><Icon name="desktop" size={20} />Download for desktop</a>
+    </div>
+    <p class="hero-note">Both apps are free forever. Optional sync for your library, reading progress, and EPUB and TXT files is available with <a class="inline-link" href={site.cloud.url}>{site.cloud.name}</a>.</p>
   </div>
   <div class="hero-phones">
     <div class="phone"><Image src={library} alt="Grimoire library showing a grid of novel covers" width={480} loading="eager" fetchpriority="high" /></div>

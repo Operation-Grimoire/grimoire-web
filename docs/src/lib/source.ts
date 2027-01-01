@@ -97,7 +97,7 @@ export function getSidebarTree(): PageTree.Root {
   }
   if (developmentFolder) {
     devChildren.push(
-      { type: 'separator', name: 'Android app' },
+      { type: 'separator', name: 'Apps' },
       ...developmentFolder.children,
     );
   }

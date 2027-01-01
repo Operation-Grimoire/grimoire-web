@@ -35,6 +35,8 @@ export function DocsHeader() {
       </a>
 
       <nav aria-label="Main navigation">
+        {/* The download page is served by Astro; use a full document navigation. */}
+        <a href="/download/">Download</a>
         <Link
           href="/docs/"
           aria-current={isDocsHome ? 'page' : undefined}
@@ -42,7 +44,7 @@ export function DocsHeader() {
         >
           Docs
         </Link>
-        <a href="https://github.com/Operation-Grimoire/grimoire" aria-label="Grimoire on GitHub">
+        <a href="https://github.com/Operation-Grimoire" aria-label="Grimoire on GitHub">
           <GitHubIcon />
         </a>
       </nav>

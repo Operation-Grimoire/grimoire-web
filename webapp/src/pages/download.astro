@@ -1,0 +1,198 @@
+---
+import Layout, { fonts } from '../layouts/Layout.astro';
+import { site } from '../site.config';
+---
+
+<Layout
+  title="Download"
+  description="Download Grimoire for Android, Mac, Windows, and Linux."
+  fontPreloads={[fonts.display, fonts.interBody]}
+>
+  <main id="main-content" tabindex="-1" class="page-width download-page">
+    <div class="download-intro">
+      <h1>Download Grimoire</h1>
+      <p>Free, open-source apps for Android, Mac, Windows, and Linux. The desktop app is an early alpha build, so expect rough edges.</p>
+    </div>
+
+    <div class="platform-list" data-platform-list>
+      <section class="platform-row" data-platform="android" aria-labelledby="platform-android">
+        <div class="platform-info">
+          <h2 id="platform-android">Android</h2>
+          <p>Android 8.0 or later. See the <a class="inline-link" href="/docs/users/install/">install guide</a> if Android asks to allow app installs.</p>
+        </div>
+        <div class="platform-actions">
+          <a class="button-primary" data-primary-action href={site.android.latestApkUrl}>Download for Android</a>
+        </div>
+      </section>
+
+      <section class="platform-row" data-platform="mac" aria-labelledby="platform-mac">
+        <div class="platform-info">
+          <h2 id="platform-mac">Mac</h2>
+          <p>Apple silicon only (M1 or newer). Builds are unsigned: move Grimoire to Applications, then run <code>xattr -dr com.apple.quarantine /Applications/Grimoire.app</code> in Terminal.</p>
+        </div>
+        <div class="platform-actions">
+          <a class="button-secondary" data-primary-action data-desktop-asset="dmg" href={site.desktop.releasesUrl}>Download for Mac</a>
+        </div>
+      </section>
+
+      <section class="platform-row" data-platform="windows" aria-labelledby="platform-windows">
+        <div class="platform-info">
+          <h2 id="platform-windows">Windows</h2>
+          <p>Windows 10 or 11 (64-bit). Builds are unsigned: if Windows shows a warning on first launch, choose More info, then Run anyway.</p>
+        </div>
+        <div class="platform-actions">
+          <a class="button-secondary" data-primary-action data-desktop-asset="exe" href={site.desktop.releasesUrl}>Download for Windows</a>
+        </div>
+      </section>
+
+      <section class="platform-row" data-platform="linux" aria-labelledby="platform-linux">
+        <div class="platform-info">
+          <h2 id="platform-linux">Linux</h2>
+          <p>64-bit (x64). Use AppImage for most distributions or DEB for Debian and Ubuntu.</p>
+        </div>
+        <div class="platform-actions">
+          <a class="button-secondary" data-primary-action data-desktop-asset="appimage" href={site.desktop.releasesUrl}>Download AppImage</a>
+          <a class="button-secondary" data-desktop-asset="deb" href={site.desktop.releasesUrl}>Download DEB</a>
+        </div>
+      </section>
+    </div>
+
+    <script is:inline>
+      // Put the reader's own system first before first paint, keeping visual and keyboard order aligned.
+      (function () {
+        var list = document.querySelector('[data-platform-list]');
+        if (!list) return;
+        var ua = navigator.userAgent || '';
+        var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+        var os = 'android';
+        if (/android/i.test(ua) || /android/i.test(plat)) os = 'android';
+        else if (/win/i.test(plat) || /windows/i.test(ua)) os = 'windows';
+        else if ((/mac/i.test(plat) || /mac os x/i.test(ua)) && !/iphone|ipad|ipod/i.test(ua)) os = 'mac';
+        else if (/linux/i.test(plat) || /linux/i.test(ua)) os = 'linux';
+        var row = list.querySelector('[data-platform="' + os + '"]');
+        if (!row) return;
+        if (list.firstElementChild !== row) list.prepend(row);
+        list.querySelectorAll('[data-primary-action]').forEach(function (el) {
+          var isFirst = el.closest('[data-platform]') === row;
+          el.classList.toggle('button-primary', isFirst);
+          el.classList.toggle('button-secondary', !isFirst);
+        });
+      })();
+    </script>
+
+    <section class="cloud-section" aria-labelledby="cloud-title">
+      <h2 id="cloud-title">Sync across devices</h2>
+      <p>Both apps are free to use without an account, forever. Optional sync with {site.cloud.name} keeps your library, reading progress, and own EPUB and TXT files in sync between Android and desktop, starting with a 14-day free trial and no card required.</p>
+      <div class="cloud-links">
+        <a class="inline-link" href={site.cloud.url}>{site.cloud.name}</a>
+        <a class="inline-link" href={site.cloud.pricingUrl}>Pricing</a>
+      </div>
+    </section>
+
+    <p class="releases-note">Release notes and older versions are on GitHub for <a class="inline-link" href={site.android.latestReleaseUrl}>Android</a> and <a class="inline-link" href={site.desktop.releasesUrl}>desktop</a>.</p>
+  </main>
+</Layout>
+
+<script define:vars={{ releasesApiUrl: site.desktop.releasesApiUrl, desktopDownloadPrefix: `${site.desktop.repoUrl}/releases/download/` }}>
+  const CACHE_KEY = 'grimoire-desktop-release-v1';
+  const CACHE_TTL_MS = 5 * 60 * 1000;
+
+  function applyAssets(assets) {
+    if (!assets || typeof assets !== 'object') return;
+    document.querySelectorAll('a[data-desktop-asset]').forEach((link) => {
+      const key = link.getAttribute('data-desktop-asset');
+      const url = key ? assets[key] : null;
+      if (typeof url === 'string' && url.startsWith(desktopDownloadPrefix)) {
+        link.setAttribute('href', url);
+      }
+    });
+  }
+
+  function extractAssets(release) {
+    const list = Array.isArray(release && release.assets) ? release.assets : [];
+    const pick = (pred) => {
+      const match = list.find((a) => a && typeof a.name === 'string' && typeof a.browser_download_url === 'string' && pred(a.name));
+      return match ? match.browser_download_url : null;
+    };
+    return {
+      dmg: pick((n) => n.endsWith('_aarch64.dmg')) || pick((n) => n.endsWith('.dmg')),
+      exe: pick((n) => n.endsWith('-setup.exe')) || pick((n) => n.endsWith('.exe')),
+      appimage: pick((n) => n.endsWith('.AppImage')),
+      deb: pick((n) => n.endsWith('.deb')),
+    };
+  }
+
+  function hasInstallers(release) {
+    if (!release || release.draft || release.tag_name === 'update-feed') return false;
+    const assets = extractAssets(release);
+    return Boolean(assets.dmg || assets.exe || assets.appimage || assets.deb);
+  }
+
+  async function resolveDesktopDownloads() {
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.ts === 'number' && Date.now() - parsed.ts < CACHE_TTL_MS) {
+          applyAssets(parsed.assets);
+          return;
+        }
+      }
+    } catch {
+      // Ignore storage access errors.
+    }
+
+    try {
+      const res = await fetch(releasesApiUrl, {
+        headers: { Accept: 'application/vnd.github+json' },
+      });
+      if (!res.ok) return;
+      const releases = await res.json();
+      if (!Array.isArray(releases)) return;
+      const chosen =
+        releases.find((r) => !r.prerelease && hasInstallers(r)) ||
+        releases.find((r) => hasInstallers(r));
+      if (!chosen) return;
+      const assets = extractAssets(chosen);
+      applyAssets(assets);
+      try {
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), assets }));
+      } catch {
+        // Ignore storage write errors.
+      }
+    } catch {
+      // Keep the GitHub Releases page fallback links.
+    }
+  }
+
+  resolveDesktopDownloads();
+</script>
+
+<style>
+  .download-page { display: flex; flex-direction: column; gap: 32px; padding-block: 32px 56px; }
+  .download-intro { display: flex; flex-direction: column; gap: 12px; }
+  .download-intro h1 { margin: 0; font: 400 clamp(2.5rem, 6vw, 4rem)/1.08 var(--font-display); letter-spacing: -0.025em; }
+  .download-intro p { margin: 0; color: #c9d6e9; font-size: 18px; line-height: 1.6; }
+  .platform-list { display: flex; flex-direction: column; }
+  .platform-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 32px; padding-block: 20px; }
+  .platform-row + .platform-row { border-top: 1px solid var(--color-rune); }
+  .platform-info { display: flex; flex-direction: column; gap: 6px; }
+  .platform-info h2 { margin: 0; font: 400 26px/1.25 var(--font-display); color: var(--color-vellum); }
+  .platform-info p { margin: 0; color: var(--color-vellum-dim); font-size: 15px; line-height: 1.6; }
+  .platform-info code { font-family: var(--font-mono); font-size: 13.5px; color: var(--color-vellum); overflow-wrap: anywhere; }
+  .platform-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+  .platform-actions a { min-width: 210px; }
+  .cloud-section { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 8px; }
+  .cloud-section h2 { margin: 0; font: 400 28px/1.25 var(--font-display); }
+  .cloud-section p { margin: 0; color: var(--color-vellum-dim); font-size: 16px; line-height: 1.6; }
+  .cloud-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .cloud-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+  .releases-note { margin: 0; color: var(--color-vellum-dim); font-size: 14px; line-height: 1.6; }
+  @media (max-width: 800px) {
+    .download-page { gap: 28px; padding-block: 28px 48px; }
+    .download-intro p { font-size: 16px; }
+    .platform-row { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 20px; }
+    .platform-actions { justify-content: flex-start; flex-direction: column; }
+    .platform-actions a { width: 100%; min-width: 0; }
+  }
+</style>
