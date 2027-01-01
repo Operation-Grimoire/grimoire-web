@@ -8,6 +8,13 @@ permissions:
   id-token: write
   contents: read
 
+# The same group as deploy-pr.yml: cleanup waits for a running preview deploy
+# of this PR and then destroys what it created. A waiting deploy of the PR is
+# replaced by this run, so nothing is deployed after the cleanup.
+concurrency:
+  group: deploy-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
 jobs:
   destroy:
     runs-on: ubuntu-latest
